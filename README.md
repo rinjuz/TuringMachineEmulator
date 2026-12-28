@@ -78,9 +78,9 @@ Define at most one rule per state and symbol pair. A missing transition stops th
 
 The simulator works on a copy and leaves the original examples unchanged.
 
-- **In memory** keeps the tape in the tab. Use **Save as** before closing it.
-- **In a file** writes a separate working copy after each step, undo, or reset. The tab displays the file path.
-- **Save as** exports the tape only. The first line corresponds to the leftmost recorded cell. The program, head position, and execution history are separate from the tape.
+- **In memory** keeps the tape in the tab until you close it.
+- In Working copy, select **Choose file…** and specify a TXT file to save the current tape. The file updates after each step, undo or reset. Switching to file mode directly creates a copy automatically.
+- The file contains only the tape. The first line corresponds to the leftmost recorded cell. The program, head position, and execution history are separate from the tape.
 
 ## Language and theme
 

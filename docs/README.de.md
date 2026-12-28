@@ -64,9 +64,9 @@ Pro Zustand und Zeichen ist nur eine Regel zulässig. Fehlt ein Übergang, hält
 
 ## Ergebnisse speichern
 
-Die Beispiele bleiben unverändert. Im Modus **Im Speicher** vor dem Schließen über **Speichern unter…** exportieren. Im Modus **In Datei** wird nach jedem Schritt, Rückschritt oder Zurücksetzen eine separate Kopie aktualisiert. Der Pfad steht im Tab.
+Wählen Sie unter „Arbeitskopie“ eine TXT-Datei für das aktuelle Band. Sie wird nach jedem Schritt, Rückschritt oder Zurücksetzen aktualisiert.
 
-**Speichern unter…** exportiert nur das Band ab dem am weitesten links erfassten Feld. Programm, Kopfposition und Verlauf werden nicht mitgespeichert.
+Die Datei enthält nur das Band ab dem am weitesten links erfassten Feld. Programm, Kopfposition und Verlauf werden nicht mitgespeichert.
 
 ## Einstellungen
 

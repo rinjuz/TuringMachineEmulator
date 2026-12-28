@@ -64,9 +64,9 @@ Solo se admite una regla por combinación de estado y símbolo. Si falta, la má
 
 ## Guardar el resultado
 
-Los ejemplos originales se conservan. En modo **En memoria**, usa **Guardar como…** antes de cerrar la pestaña. En modo **En archivo**, la copia se actualiza tras cada paso, retroceso o reinicio. Su ruta aparece en la pestaña.
+En «Copia de trabajo», elige un archivo TXT para la cinta actual. Se actualiza tras cada paso, retroceso o reinicio.
 
-**Guardar como…** exporta solo la cinta desde la celda registrada más a la izquierda. El archivo no incluye el programa, la posición del cabezal ni el historial.
+El archivo contiene solo la cinta desde la celda registrada más a la izquierda. El archivo no incluye el programa, la posición del cabezal ni el historial.
 
 ## Configuración
 

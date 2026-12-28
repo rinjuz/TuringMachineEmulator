@@ -64,9 +64,9 @@ Chaque couple état et symbole admet une seule règle. Si elle manque, la machin
 
 ## Enregistrer le résultat
 
-Les exemples restent intacts. En mode **En mémoire**, utilisez **Enregistrer sous…** avant de fermer l’onglet. En mode **Dans un fichier**, la copie de travail est mise à jour après chaque pas, annulation ou réinitialisation. Son chemin apparaît dans l’onglet.
+Dans « Copie de travail », choisissez un fichier TXT pour le ruban actuel. Il est mis à jour après chaque pas, annulation ou réinitialisation.
 
-**Enregistrer sous…** exporte uniquement le ruban à partir de la case enregistrée la plus à gauche. Le programme, la position de la tête et l’historique restent séparés.
+Le fichier contient uniquement le ruban à partir de la case enregistrée la plus à gauche. Le programme, la position de la tête et l’historique restent séparés.
 
 ## Paramètres
 

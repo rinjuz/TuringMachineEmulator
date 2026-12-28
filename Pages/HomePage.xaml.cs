@@ -46,7 +46,7 @@ public sealed partial class HomePage : Page
         UiExamples.PlaceholderText = Tr.Get("Examples");
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(UiExamples, Tr.Get("Examples"));
         if (ownerWindow != null) PopulateExamples();
-        UiSave.Content = Tr.Get("Save");
+        ChooseCopyLabel.Text = Tr.Get("ChooseCopy");
         TapeLabel.Text = Tr.Get("Tape");
         UiHead.Text = Tr.Get("Head");
         BackButton.Content = Tr.Get("Back");
@@ -254,7 +254,8 @@ public sealed partial class HomePage : Page
         RunButton.Content = timer.IsEnabled ? "Ⅱ   " + Tr.Get("Pause") : "▶   " + Tr.Get("Run");
         RunButton.IsEnabled = NextButton.IsEnabled = current != null;
         BackButton.IsEnabled = machine.Steps > 0;
-        StorageInfo.Text = copy ?? Tr.Get("Export");
+        StorageInfo.Text = copy ?? "";
+        StorageInfo.Visibility = copy == null ? Visibility.Collapsed : Visibility.Visible;
         RenderTape();
         if (highlighted == current) return;
         if (highlighted != null) rows[highlighted].Style = (Style)Resources["RuleRow"];
@@ -344,7 +345,7 @@ public sealed partial class HomePage : Page
 
     private void ChangeMode(object sender, RoutedEventArgs e)
     {
-        if (machine == null) return;
+        if (machine == null || Disk.IsOn == (copy != null)) return;
         Guard(() =>
         {
             copy = Disk.IsOn ? NewCopy(machine) : null;
@@ -389,13 +390,13 @@ public sealed partial class HomePage : Page
         catch (Exception ex) { Error(ex); }
     }
 
-    private async void Export(object sender, RoutedEventArgs e)
+    private async void ChooseCopy(object sender, RoutedEventArgs e)
     {
         Stop();
         Refresh();
         try
         {
-            var picker = new FileSavePicker { SuggestedFileName = Path.GetFileNameWithoutExtension(source) + "-result" };
+            var picker = new FileSavePicker { SuggestedFileName = Path.GetFileNameWithoutExtension(source) + "-copy" };
             WinRT.Interop.InitializeWithWindow.Initialize(picker, handle);
             picker.FileTypeChoices.Add(Tr.Get("Tape") + " UTF-8", new List<string> { ".txt" });
             if (await picker.PickSaveFileAsync() is not { } file) return;
@@ -403,6 +404,8 @@ public sealed partial class HomePage : Page
                 file.Path.Split(Path.DirectorySeparatorChar).Contains("Examples", StringComparer.OrdinalIgnoreCase))
                 throw new IOException(Tr.Get("Choose"));
             machine.Save(file.Path);
+            copy = file.Path;
+            Refresh();
         }
         catch (Exception ex) { Error(ex); }
     }

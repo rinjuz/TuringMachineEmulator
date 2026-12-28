@@ -64,9 +64,9 @@ Cada par de estado e símbolo aceita uma única regra. Se ela faltar, a máquina
 
 ## Salvar o resultado
 
-Os exemplos originais ficam intactos. No modo **Na memória**, use **Salvar como…** antes de fechar a aba. No modo **Em arquivo**, a cópia é atualizada a cada passo, retrocesso ou reinício. O caminho aparece na aba.
+Em «Cópia de trabalho», escolha um arquivo TXT para a fita atual. Ele é atualizado a cada passo, retrocesso ou reinício.
 
-**Salvar como…** exporta somente a fita a partir da célula registrada mais à esquerda. O programa, a posição da cabeça e o histórico ficam fora do arquivo.
+O arquivo contém somente a fita a partir da célula registrada mais à esquerda. O programa, a posição da cabeça e o histórico ficam fora do arquivo.
 
 ## Configurações
 

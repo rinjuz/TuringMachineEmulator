@@ -67,7 +67,6 @@
     <Button x:Name="UiOpen" Click="OpenTape"/>
     <ComboBox x:Name="UiExamples" Width="260" VerticalAlignment="Center"
               SelectionChanged="Example" SelectionChangedTrigger="Committed"/>
-    <Button x:Name="UiSave" Click="Export"/>
    </StackPanel>
   </Grid>
   <Border Grid.Row="1" x:Name="TapeCard" Background="#12243D" CornerRadius="16" Padding="22,16">
@@ -122,7 +121,14 @@
     <Border Style="{StaticResource Card}">
      <StackPanel Spacing="6">
       <TextBlock x:Name="UiCopy" FontWeight="SemiBold" FontSize="17"/>
-      <ToggleSwitch x:Name="Disk" Toggled="ChangeMode"/>
+      <Grid ColumnSpacing="8">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <ToggleSwitch x:Name="Disk" Toggled="ChangeMode"/>
+       <Button Grid.Column="1" x:Name="UiChooseCopy" Click="ChooseCopy" VerticalAlignment="Center"
+               Visibility="{x:Bind Disk.IsOn, Mode=OneWay}">
+        <TextBlock x:Name="ChooseCopyLabel" TextWrapping="Wrap"/>
+       </Button>
+      </Grid>
       <TextBlock x:Name="StorageInfo" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource SecondaryBrush}" FontSize="13"/>
      </StackPanel>
     </Border>

@@ -41,10 +41,10 @@
   <Grid RowSpacing="8">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <StackPanel>
-    <Grid HorizontalAlignment="Left" ColumnSpacing="10">
-     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Grid HorizontalAlignment="Left">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
      <TextBlock x:Name="UiTitle" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
-     <Button x:Name="SettingsButton" Grid.Column="1" Width="36" Height="36" Padding="0"
+     <Button x:Name="SettingsButton" Grid.Column="1" Margin="10,0,0,0" Width="32" Height="36" Padding="0"
              Style="{StaticResource SubtleButtonStyle}" CornerRadius="8">
       <FontIcon Glyph="&#xE713;" FontSize="19"/>
       <Button.Flyout>
@@ -56,20 +56,17 @@
        </Flyout>
       </Button.Flyout>
      </Button>
+     <Button x:Name="HelpButton" Grid.Column="2" Width="32" Height="36" Padding="0"
+             Style="{StaticResource SubtleButtonStyle}" CornerRadius="8" Click="OpenHelp">
+      <FontIcon Glyph="&#xE897;" FontSize="19"/>
+     </Button>
     </Grid>
     <TextBlock x:Name="SourceName" Foreground="{ThemeResource SecondaryBrush}" MaxWidth="330" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"/>
    </StackPanel>
    <StackPanel x:Name="Files" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
     <Button x:Name="UiOpen" Click="OpenTape"/>
-    <Button x:Name="UiExamples">
-     <Button.Flyout><MenuFlyout>
-      <MenuFlyoutItem x:Name="UiIncrement" Tag="01-Increment" Click="Example"/>
-      <MenuFlyoutItem x:Name="UiInvert" Tag="02-Invert" Click="Example"/>
-      <MenuFlyoutItem x:Name="UiUnary" Tag="03-Unary" Click="Example"/>
-      <MenuFlyoutItem x:Name="UiOverflow" Tag="04-Overflow" Click="Example"/>
-      <MenuFlyoutItem x:Name="UiBinary" Tag="05-Counter" Click="Example"/>
-     </MenuFlyout></Button.Flyout>
-    </Button>
+    <ComboBox x:Name="UiExamples" Width="260" VerticalAlignment="Center"
+              SelectionChanged="Example" SelectionChangedTrigger="Committed"/>
     <Button x:Name="UiSave" Click="Export"/>
    </StackPanel>
   </Grid>

@@ -9,7 +9,7 @@ Aplicación para Windows desarrollada con C#, WinUI 3 y .NET 10. Sigue el cabeza
 ## Primer programa
 
 1. Ejecuta `TuringMachineEmulator.exe` desde la carpeta de publicación o compila el proyecto siguiendo las instrucciones de abajo.
-2. Elige **Ejemplos** → **Sumar uno**. Al abrir la cinta se ejecuta la primera transición posible y la máquina se pausa. Pulsa **Reiniciar** para ver la entrada original `1011`.
+2. Elige **Ejemplos** → **Sumar uno**. La cinta se abre en el paso 0 y el estado q0. Pulsa **Reiniciar** para ver la entrada original `1011`.
 3. Pulsa **Paso** o **Iniciar**. El cabezal busca el extremo derecho y propaga el acarreo hacia la izquierda. El resultado `1100` equivale a 12. **Atrás** restaura la cinta, la posición del cabezal y el estado anteriores.
 
 El control de velocidad permite de 0,5 a 32 transiciones por segundo. Pulsa **+** para abrir otra máquina con su propia cinta, reglas, velocidad e historial. Las demás pestañas siguen en segundo plano.
@@ -25,6 +25,8 @@ Cada ejemplo incluye una cinta en UTF-8 y un programa de transiciones editable.
 | Suma unaria | `111+11` | `11111` | [Cinta](../Examples/03-Unary.txt) · [Reglas](../Examples/03-Unary.tm) |
 | Bit adicional | `111` | `1000` | [Cinta](../Examples/04-Overflow.txt) · [Reglas](../Examples/04-Overflow.tm) |
 | Contador binario | `00000000` | `11111111` | [Cinta](../Examples/05-Counter.txt) · [Reglas](../Examples/05-Counter.tm) |
+
+Añade los archivos .txt y .tm del mismo nombre a Examples y reinicia la aplicación. En un archivo [.titles](../Examples/01-Increment.titles) del mismo nombre puedes incluir un título por línea (es=Mi ejemplo). Pulsa **?** junto al engranaje para abrir la ayuda en otra ventana.
 
 La tabla omite las celdas vacías de los extremos. El contador recorre los 256 valores de un byte y se detiene en `FF` sin volver a cero. Lee cada valor en `add0` y el último en `HALT`. Un incremento puede requerir varias transiciones.
 

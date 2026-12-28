@@ -9,7 +9,7 @@ Eine Windows-Anwendung mit C#, WinUI 3 und .NET 10. Beobachten Sie den Kopf auf 
 ## Das erste Programm
 
 1. Starten Sie `TuringMachineEmulator.exe` im Veröffentlichungsordner oder erstellen Sie das Projekt wie unten beschrieben.
-2. Wählen Sie **Beispiele** → **Eins addieren**. Beim Öffnen führt die Maschine den ersten möglichen Schritt aus und pausiert. Mit **Zurücksetzen** sehen Sie die Eingabe `1011`.
+2. Wählen Sie **Beispiele** → **Eins addieren**. Beim Öffnen beginnt die Maschine bei Schritt 0 im Zustand q0. Mit **Zurücksetzen** sehen Sie die Eingabe `1011`.
 3. Wählen Sie **Schritt** oder **Start**. Der Kopf sucht das rechte Ende und überträgt eine Eins nach links. Das Ergebnis `1100` entspricht 12. **Zurück** stellt Band, Kopfposition und Zustand vor dem letzten Schritt wieder her.
 
 Der Regler erlaubt 0,5 bis 32 Übergänge pro Sekunde. **+** öffnet eine weitere Maschine mit eigenem Band, eigenen Regeln, Tempo und Verlauf. Andere Tabs laufen im Hintergrund weiter.
@@ -25,6 +25,8 @@ Jedes Beispiel besteht aus einem UTF-8-Band und einem bearbeitbaren Programm mit
 | Unäre Summe | `111+11` | `11111` | [Band](../Examples/03-Unary.txt) · [Regeln](../Examples/03-Unary.tm) |
 | Neues Bit | `111` | `1000` | [Band](../Examples/04-Overflow.txt) · [Regeln](../Examples/04-Overflow.tm) |
 | Binärzähler | `00000000` | `11111111` | [Band](../Examples/05-Counter.txt) · [Regeln](../Examples/05-Counter.tm) |
+
+Gleichnamige .txt- und .tm-Dateien in Examples ablegen und die Anwendung neu starten. Optional eine gleichnamige [.titles](../Examples/01-Increment.titles)-Datei mit einem Titel pro Zeile hinzufügen (de=Mein Beispiel). Über **?** neben dem Zahnrad öffnen Sie die Hilfe in einem separaten Fenster.
 
 Leere Randfelder sind ausgelassen. Der Zähler durchläuft alle 256 Bytewerte und hält bei `FF`, ohne auf null zurückzuspringen. Lesen Sie die Werte im Zustand `add0` und den Endwert bei `HALT` ab. Eine Erhöhung kann mehrere Schritte erfordern.
 

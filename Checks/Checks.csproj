@@ -9,6 +9,7 @@
     <Compile Include="../Tr.cs" />
     <EmbeddedResource Include="../Locales/*.json" LogicalName="Locales.%(Filename).json" WithCulture="false" />
     <Compile Include="../Machine.cs" />
+    <Compile Include="../TapeExample.cs" />
     <None Include="../Examples/*" Link="Examples/%(Filename)%(Extension)" CopyToOutputDirectory="Always" />
   </ItemGroup>
 </Project>

@@ -9,7 +9,7 @@ Cette application Windows écrite en C# avec WinUI 3 et .NET 10 permet de suivre
 ## Premier essai
 
 1. Lancez `TuringMachineEmulator.exe` depuis le dossier de publication ou compilez le projet en suivant les instructions ci-dessous.
-2. Choisissez **Exemples** → **Ajouter un**. La machine exécute la première transition possible puis se met en pause. Cliquez sur **Réinitialiser** pour retrouver la valeur initiale `1011`.
+2. Choisissez **Exemples** → **Ajouter un**. Le ruban s’ouvre au pas 0 dans l’état q0. Cliquez sur **Réinitialiser** pour retrouver la valeur initiale `1011`.
 3. Cliquez sur **Pas** ou **Démarrer**. La tête repère la fin du nombre, puis propage la retenue vers la gauche. Le résultat `1100` vaut 12. **Retour** rétablit le ruban, la position de la tête et l’état précédents.
 
 Le curseur règle la vitesse de 0,5 à 32 transitions par seconde. **+** ouvre une machine avec son propre ruban, ses règles, sa vitesse et son historique. Les autres onglets continuent en arrière-plan.
@@ -25,6 +25,8 @@ Chaque exemple associe un ruban en UTF-8 à un programme de transitions modifiab
 | Somme unaire | `111+11` | `11111` | [Ruban](../Examples/03-Unary.txt) · [Règles](../Examples/03-Unary.tm) |
 | Bit supplémentaire | `111` | `1000` | [Ruban](../Examples/04-Overflow.txt) · [Règles](../Examples/04-Overflow.tm) |
 | Compteur binaire | `00000000` | `11111111` | [Ruban](../Examples/05-Counter.txt) · [Règles](../Examples/05-Counter.tm) |
+
+Ajoutez les fichiers .txt et .tm de même nom dans Examples puis redémarrez. Un fichier [.titles](../Examples/01-Increment.titles) du même nom permet de donner un titre par ligne (fr=Mon exemple). Cliquez sur **?** à côté de la roue dentée pour ouvrir l’aide dans une fenêtre séparée.
 
 Le tableau omet les cases vides aux extrémités. Le compteur parcourt les 256 valeurs d’un octet et s’arrête à `FF` sans revenir à zéro. Lisez chaque valeur en `add0` et la dernière en `HALT`. Un incrément peut demander plusieurs transitions.
 

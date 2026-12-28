@@ -41,12 +41,11 @@ public sealed partial class HomePage : Page
         ToolTipService.SetToolTip(SettingsButton, Tr.Get("Settings"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(SettingsButton, Tr.Get("Settings"));
         UiOpen.Content = Tr.Get("Open");
-        UiExamples.Content = Tr.Get("Examples");
-        UiIncrement.Text = Tr.Get("Increment");
-        UiInvert.Text = Tr.Get("Invert");
-        UiUnary.Text = Tr.Get("Unary");
-        UiOverflow.Text = Tr.Get("Overflow");
-        UiBinary.Text = Tr.Get("Binary");
+        ToolTipService.SetToolTip(HelpButton, Tr.Get("Help"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(HelpButton, Tr.Get("Help"));
+        UiExamples.PlaceholderText = Tr.Get("Examples");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(UiExamples, Tr.Get("Examples"));
+        if (ownerWindow != null) PopulateExamples();
         UiSave.Content = Tr.Get("Save");
         TapeLabel.Text = Tr.Get("Tape");
         UiHead.Text = Tr.Get("Head");
@@ -112,7 +111,35 @@ public sealed partial class HomePage : Page
         ownerWindow = window;
         handle = WinRT.Interop.WindowNative.GetWindowHandle(window);
         tab = owner;
-        Guard(() => LoadTape(Path.Combine(Examples, "01-Increment.txt"), false));
+        PopulateExamples();
+        // Keep the editor usable even with no examples or a malformed first file.
+        Install(new Machine([], "q0 _ _ S HALT"), "q0 _ _ S HALT");
+        if (window.Examples.Length > 0) Guard(() => LoadTape(window.Examples[0].TapePath));
+    }
+
+    private void OpenHelp(object sender, RoutedEventArgs e) => ownerWindow.ShowHelp();
+
+    private void PopulateExamples()
+    {
+        UiExamples.Items.Clear();
+        foreach (var example in ownerWindow.Examples)
+        {
+            var title = example.Title(Tr.Current);
+            var item = new ComboBoxItem { Content = title };
+            ToolTipService.SetToolTip(item, $"{title}\n{Path.GetFileName(example.TapePath)}");
+            UiExamples.Items.Add(item);
+        }
+        UiExamples.IsEnabled = UiExamples.Items.Count > 0;
+        SyncExampleSelection();
+    }
+
+    private void SyncExampleSelection()
+    {
+        int index = Array.FindIndex(ownerWindow.Examples, example =>
+            string.Equals(example.TapePath, source, StringComparison.OrdinalIgnoreCase));
+        UiExamples.SelectedIndex = index;
+        ToolTipService.SetToolTip(UiExamples, index < 0
+            ? Tr.Get("Examples") : ownerWindow.Examples[index].Title(Tr.Current));
     }
 
     private void SetSpeed()
@@ -129,8 +156,9 @@ public sealed partial class HomePage : Page
     private void ArrangeWorkspace(double width, double height)
     {
         if (width <= 0 || height <= 0) return;
-        bool stacked = width < 960;
-        bool narrow = width < 540;
+        bool stacked = width < 1000;
+        bool narrow = width < 660;
+        UiExamples.Width = Math.Clamp(width - 32, 160, 260);
         bool scrollPage = stacked || height < 620;
         Workspace.Height = scrollPage ? double.NaN : height;
         Workspace.Padding = new Thickness(stacked ? 12 : 24, 16, stacked ? 12 : 24, 16);
@@ -249,7 +277,7 @@ public sealed partial class HomePage : Page
         return path;
     }
 
-    private void LoadTape(string path, bool firstStep = true)
+    private void LoadTape(string path)
     {
         var companion = Path.ChangeExtension(path, ".tm");
         string code = File.Exists(companion) ? File.ReadAllText(companion) : program;
@@ -257,9 +285,9 @@ public sealed partial class HomePage : Page
             ? string.Equals(Path.GetDirectoryName(path), Examples, StringComparison.OrdinalIgnoreCase)
             : exampleProgram;
         var next = new Machine(File.ReadAllLines(path), code, example);
-        if (firstStep) next.Step();
         copy = Disk.IsOn ? NewCopy(next) : null;
         source = path;
+        SyncExampleSelection();
         exampleProgram = example;
         tab.Header = Path.GetFileName(path);
         SourceName.Text = Path.GetFileName(path);
@@ -325,8 +353,19 @@ public sealed partial class HomePage : Page
         Disk.IsOn = copy != null;
     }
 
-    private void Example(object sender, RoutedEventArgs e) =>
-        Guard(() => LoadTape(Path.Combine(Examples, ((MenuFlyoutItem)sender).Tag + ".txt")));
+    private void Example(object sender, SelectionChangedEventArgs e)
+    {
+        int index = UiExamples.SelectedIndex;
+        if (index < 0) return;
+        var path = ownerWindow.Examples[index].TapePath;
+        if (string.Equals(path, source, StringComparison.OrdinalIgnoreCase)) return;
+        try { LoadTape(path); }
+        catch (Exception ex)
+        {
+            SyncExampleSelection();
+            Error(ex);
+        }
+    }
 
     private async Task<string?> Pick(string extension)
     {

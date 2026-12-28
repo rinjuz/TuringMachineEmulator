@@ -20,6 +20,7 @@ namespace TuringMachineEmulator.Pages
             UiHelpTape.Text = Tr.Get("HelpTape");
             UiHelpInput.Text = Tr.Get("HelpInput");
             UiHelpStart.Text = Tr.Get("HelpStart");
+            UiHelpExamples.Text = Tr.Get("HelpExamples");
             UiHelpProgram.Text = Tr.Get("HelpProgram");
             UiHelpSample.Text = Tr.Get("HelpSample");
             UiHelpRules.Text = Tr.Get("HelpRules");

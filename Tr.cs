@@ -14,6 +14,7 @@ internal static class Tr
 
     private static readonly Dictionary<string, string> English = Read("en");
     private static Dictionary<string, string> strings = English;
+    internal static string Current { get; private set; } = "en";
     private static readonly Dictionary<string, string> Notes = Read("ru")
         .Where(pair => pair.Key.StartsWith("Note", StringComparison.Ordinal))
         .ToDictionary(pair => pair.Value, pair => pair.Key);
@@ -30,6 +31,7 @@ internal static class Tr
         string code = Languages.ContainsKey(choice ?? "") ? choice! : systemLanguage.TwoLetterISOLanguageName;
         if (!Languages.ContainsKey(code)) code = "en";
         strings = code == "en" ? English : Read(code);
+        Current = code;
         return code;
     }
 

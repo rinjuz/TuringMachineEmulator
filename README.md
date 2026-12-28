@@ -11,7 +11,7 @@ Built with C#, WinUI 3, and .NET 10.
 ## Try your first program
 
 1. Launch `TuringMachineEmulator.exe` from the published folder, or [build it from source](#build-and-run).
-2. Select **Examples → Add one**. Opening a tape executes the first available transition and pauses.
+2. Select **Examples → Add one**. Opening a tape resets the machine to step 0 in q0.
 3. Choose **Reset** to see the original input, `1011`. Select **Step** to move through the program or **Run** to let it execute automatically.
 4. Watch the head find the right edge, then carry a one back to the left. The machine stops at `1100`, the binary representation of 12.
 5. Select **Back** to undo the final transition. The tape, head position, and machine state all return to their previous values.
@@ -29,6 +29,8 @@ Each example pairs a UTF-8 tape with an editable transition program.
 | Unary sum | `111+11` | `11111` | [Tape](Examples/03-Unary.txt) · [Rules](Examples/03-Unary.tm) |
 | Extra bit | `111` | `1000` | [Tape](Examples/04-Overflow.txt) · [Rules](Examples/04-Overflow.tm) |
 | Binary counter | `00000000` | `11111111` | [Tape](Examples/05-Counter.txt) · [Rules](Examples/05-Counter.tm) |
+
+To add an example, put a matching .txt and .tm pair in Examples and restart. An optional [.titles](Examples/01-Increment.titles) file with the same base name supplies labels, one per line (en=My example). Click **?** beside the gear to open Help in a separate window.
 
 The table omits surrounding blank cells. The counter visits all 256 byte values and halts at `FF` without wrapping to zero. Read each completed value in state `add0` and the final value in `HALT`. A single increment can take several transitions.
 

@@ -16,6 +16,8 @@ namespace TuringMachineEmulator
             "TuringMachineEmulator");
 
         private readonly UISettings systemSettings = new();
+        private Window? helpWindow;
+        internal TapeExample[] Examples { get; } = TapeExample.Discover(Path.Combine(AppContext.BaseDirectory, "Examples"));
         internal string LanguageChoice { get; private set; } = "auto";
         internal ElementTheme ThemeChoice { get; private set; } = ElementTheme.Default;
 
@@ -32,12 +34,28 @@ namespace TuringMachineEmulator
             {
                 if (tab.Content is not Frame frame) continue;
                 if (frame.Content is HomePage home) home.Translate();
-                if (frame.Content is AboutPage about)
-                {
-                    tab.Header = Tr.Get("Help");
-                    about.Translate();
-                }
             }
+            if (helpWindow?.Content is AboutPage about)
+            {
+                helpWindow.Title = Tr.Get("Help");
+                about.Translate();
+            }
+        }
+
+        internal void ShowHelp()
+        {
+            if (helpWindow == null)
+            {
+                helpWindow = new Window
+                {
+                    Title = Tr.Get("Help"),
+                    Content = new AboutPage { RequestedTheme = Root.RequestedTheme }
+                };
+                helpWindow.AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
+                helpWindow.AppWindow.Resize(new Windows.Graphics.SizeInt32(800, 720));
+                helpWindow.Closed += (_, _) => helpWindow = null;
+            }
+            helpWindow.Activate();
         }
 
         internal void SetTheme(ElementTheme choice)
@@ -53,6 +71,7 @@ namespace TuringMachineEmulator
                 ? ElementTheme.Dark : ElementTheme.Light;
             var theme = ThemeChoice == ElementTheme.Default ? systemTheme : ThemeChoice;
             Root.RequestedTheme = theme;
+            if (helpWindow?.Content is AboutPage help) help.RequestedTheme = theme;
             AppWindow.TitleBar.ButtonForegroundColor = theme == ElementTheme.Dark
                 ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black;
         }
@@ -103,13 +122,12 @@ namespace TuringMachineEmulator
             AppWindow.Changed += OnAppWindowChanged;
             UpdateCaptionButtonInset();
 
-            // Add a few default tabs on startup.
-            AddTab(Tr.Get("Title"), typeof(HomePage));
-            AddTab(Tr.Get("Help"), typeof(AboutPage));
+            AddTab();
             TabControl.SelectedIndex = 0;
             Closed += (_, _) =>
             {
                 systemSettings.ColorValuesChanged -= OnSystemColorsChanged;
+                helpWindow?.Close();
                 foreach (TabViewItem tab in TabControl.TabItems)
                     if (tab.Content is Frame { Content: HomePage page }) page.Stop();
             };
@@ -127,27 +145,26 @@ namespace TuringMachineEmulator
         {
             // RightInset is in physical pixels; convert to DIPs.
             double scale = (Content as FrameworkElement)?.XamlRoot?.RasterizationScale ?? 1.0;
-            if (scale <= 0)
+            if (!double.IsFinite(scale) || scale <= 0)
             {
                 scale = 1.0;
             }
 
-            CustomDragRegion.MinWidth = AppWindow.TitleBar.RightInset / scale;
+            // Window transitions can temporarily report a negative inset.
+            int inset = Math.Max(0, AppWindow.TitleBar.RightInset);
+            CustomDragRegion.MinWidth = inset / scale;
         }
 
-        /// <summary>
-        /// Creates a new tab with the given header and navigates it to the specified page type.
-        /// </summary>
-        private TabViewItem AddTab(string header, System.Type pageType)
+        private TabViewItem AddTab()
         {
             var tab = new TabViewItem
             {
-                Header = header,
+                Header = Tr.Get("Title"),
                 IconSource = new SymbolIconSource { Symbol = Symbol.Document }
             };
 
             var frame = new Frame();
-            frame.Navigate(pageType);
+            frame.Navigate(typeof(HomePage));
             tab.Content = frame;
             if (frame.Content is HomePage page)
                 page.Attach(this, tab);
@@ -161,7 +178,7 @@ namespace TuringMachineEmulator
         /// </summary>
         private void TabControl_AddTabButtonClick(TabView sender, object args)
         {
-            var tab = AddTab(Tr.Get("Title"), typeof(HomePage));
+            var tab = AddTab();
             sender.SelectedItem = tab;
         }
 

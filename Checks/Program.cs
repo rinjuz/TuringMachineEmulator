@@ -5,6 +5,23 @@ static void Check(bool ok)
     if (!ok) throw new Exception("Test failed");
 }
 
+var folder = Directory.CreateTempSubdirectory("TapeExamples-");
+try
+{
+    Check(TapeExample.Discover(folder.FullName).Length == 0);
+    string sample = Path.Combine(folder.FullName, "My machine");
+    File.WriteAllText(sample + ".txt", "0");
+    Check(TapeExample.Discover(folder.FullName).Length == 0);
+    File.WriteAllText(sample + ".tm", "q0 0 1 S HALT");
+    Check(TapeExample.Discover(folder.FullName).Single().Title("ru") == "My machine");
+    File.WriteAllText(sample + ".titles", "en=Custom\nru=Пример\nbad line\nfr= ");
+    var entry = TapeExample.Discover(folder.FullName).Single();
+    Check(entry.Title("ru") == "Пример" && entry.Title("fr") == "Custom");
+    Check(entry.TapePath == sample + ".txt");
+    Console.WriteLine("Example discovery OK");
+}
+finally { folder.Delete(true); }
+
 foreach (var (name, expected) in new[] { ("01-Increment","1100_"), ("02-Invert","10010_"),
     ("03-Unary","11111__"), ("04-Overflow","1000_") })
 {

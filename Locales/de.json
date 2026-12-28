@@ -1,4 +1,9 @@
 {
+  "Settings": "Einstellungen",
+  "Theme": "Design",
+  "Default": "Wie Windows",
+  "Light": "Hell",
+  "Dark": "Dunkel",
   "Title": "Turingmaschine",
   "Open": "Band öffnen…",
   "Examples": "Beispiele  ⌄",

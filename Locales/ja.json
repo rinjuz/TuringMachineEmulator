@@ -1,4 +1,9 @@
 {
+  "Settings": "設定",
+  "Theme": "テーマ",
+  "Default": "Windows に合わせる",
+  "Light": "ライト",
+  "Dark": "ダーク",
   "Title": "チューリングマシン",
   "Open": "テープを開く…",
   "Examples": "例  ⌄",

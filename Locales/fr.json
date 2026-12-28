@@ -1,4 +1,9 @@
 {
+  "Settings": "Paramètres",
+  "Theme": "Thème",
+  "Default": "Thème de Windows",
+  "Light": "Clair",
+  "Dark": "Sombre",
   "Title": "Machine de Turing",
   "Open": "Ouvrir le ruban…",
   "Examples": "Exemples  ⌄",

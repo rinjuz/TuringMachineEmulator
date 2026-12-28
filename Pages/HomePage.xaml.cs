@@ -18,6 +18,10 @@ public sealed partial class HomePage : Page
     private string? copy;
     private bool exampleProgram;
     private nint handle;
+    private MainWindow ownerWindow = null!;
+    private static readonly string[] LanguageCodes = ["auto", .. Tr.Languages.Keys];
+    private static readonly ElementTheme[] Themes = [ElementTheme.Default, ElementTheme.Light, ElementTheme.Dark];
+    private bool updatingSettings;
     private TabViewItem tab = null!;
     private Rule? highlighted;
 
@@ -34,6 +38,8 @@ public sealed partial class HomePage : Page
     internal void Translate()
     {
         UiTitle.Text = Tr.Get("Title");
+        ToolTipService.SetToolTip(SettingsButton, Tr.Get("Settings"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(SettingsButton, Tr.Get("Settings"));
         UiOpen.Content = Tr.Get("Open");
         UiExamples.Content = Tr.Get("Examples");
         UiIncrement.Text = Tr.Get("Increment");
@@ -63,8 +69,47 @@ public sealed partial class HomePage : Page
         Refresh();
     }
 
-    public void Attach(Window window, TabViewItem owner)
+    private void OpenSettings(object sender, object args)
     {
+        updatingSettings = true;
+        try
+        {
+            LanguagePicker.Header = Tr.Get("Language");
+            ThemePicker.Header = Tr.Get("Theme");
+            LanguagePicker.ItemsSource = LanguageCodes.Select(code =>
+                code == "auto" ? Tr.Get("Auto") : Tr.Languages[code]).ToArray();
+            ThemePicker.ItemsSource = Themes.Select(theme => Tr.Get(theme.ToString())).ToArray();
+            LanguagePicker.SelectedIndex = Array.IndexOf(LanguageCodes, ownerWindow.LanguageChoice);
+            ThemePicker.SelectedIndex = Array.IndexOf(Themes, ownerWindow.ThemeChoice);
+        }
+        finally { updatingSettings = false; }
+    }
+
+    private void ChooseLanguage(object sender, SelectionChangedEventArgs args)
+    {
+        if (updatingSettings || LanguagePicker.SelectedIndex < 0) return;
+        ownerWindow.SetLanguage(LanguageCodes[LanguagePicker.SelectedIndex]);
+        FinishSettings();
+    }
+
+    private void ChooseTheme(object sender, SelectionChangedEventArgs args)
+    {
+        if (updatingSettings || ThemePicker.SelectedIndex < 0) return;
+        ownerWindow.SetTheme(Themes[ThemePicker.SelectedIndex]);
+        FinishSettings();
+    }
+
+    private void FinishSettings()
+    {
+        SettingsButton.Flyout.Hide();
+        try { ownerWindow.SaveSettings(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        { Explanation.Text = ex.Message; }
+    }
+
+    public void Attach(MainWindow window, TabViewItem owner)
+    {
+        ownerWindow = window;
         handle = WinRT.Interop.WindowNative.GetWindowHandle(window);
         tab = owner;
         Guard(() => LoadTape(Path.Combine(Examples, "01-Increment.txt"), false));
@@ -146,10 +191,10 @@ public sealed partial class HomePage : Page
             var stack = new StackPanel { Spacing = 3 };
             stack.Children.Add(new TextBlock { Text = rule.Code, FontFamily = new FontFamily("Consolas"),
                 FontSize = 16, TextWrapping = TextWrapping.Wrap });
-            stack.Children.Add(new TextBlock { Text = rule.Description, Foreground = Brush("455B73"),
+            stack.Children.Add(new TextBlock { Text = rule.Description, Style = (Style)Resources["NoteStyle"],
                 FontSize = 13, TextWrapping = TextWrapping.Wrap });
             var row = new Border { Child = stack, Padding = new Thickness(12, 8, 12, 8),
-                CornerRadius = new CornerRadius(7), Background = Brush("F4F7FA") };
+                CornerRadius = new CornerRadius(7), Style = (Style)Resources["RuleRow"] };
             rows.Add(rule, row);
             RulesPanel.Children.Add(row);
         }
@@ -184,12 +229,12 @@ public sealed partial class HomePage : Page
         StorageInfo.Text = copy ?? Tr.Get("Export");
         RenderTape();
         if (highlighted == current) return;
-        if (highlighted != null) rows[highlighted].Background = Brush("F4F7FA");
+        if (highlighted != null) rows[highlighted].Style = (Style)Resources["RuleRow"];
         highlighted = current;
         if (current != null)
         {
             var row = rows[current];
-            row.Background = Brush("C9F5EB");
+            row.Style = (Style)Resources["ActiveRow"];
             row.StartBringIntoView();
         }
     }
@@ -334,12 +379,12 @@ public sealed partial class HomePage : Page
         })) : program;
         var editor = new TextBox { Text = displayed, AcceptsReturn = true, MinWidth = 420, Height = 280,
             FontFamily = new FontFamily("Consolas"), TextWrapping = TextWrapping.Wrap };
-        var message = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = Brush("C33838") };
+        var message = new TextBlock { TextWrapping = TextWrapping.Wrap, Style = (Style)Resources["WarningStyle"] };
         var panel = new StackPanel { Spacing = 10 };
         panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = Tr.Get("HelpSample") + "\n" + Tr.Get("Hint") + "\nq0 → HALT" });
         panel.Children.Add(editor);
         panel.Children.Add(message);
-        var dialog = new ContentDialog { XamlRoot = XamlRoot, Title = Tr.Get("Editor"),
+        var dialog = new ContentDialog { XamlRoot = XamlRoot, RequestedTheme = ActualTheme, Title = Tr.Get("Editor"),
             Content = panel, PrimaryButtonText = Tr.Get("Apply"), CloseButtonText = Tr.Get("Cancel") };
         dialog.PrimaryButtonClick += (_, args) =>
         {

@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Microsoft.UI.Windowing;
+using Windows.UI.ViewManagement;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using TuringMachineEmulator.Pages;
@@ -10,23 +11,23 @@ namespace TuringMachineEmulator
 {
     public sealed partial class MainWindow : Window
     {
-        private static readonly string Preference = Path.Combine(
+        private static readonly string SettingsDirectory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "TuringMachineEmulator", "language.txt");
+            "TuringMachineEmulator");
+
+        private readonly UISettings systemSettings = new();
+        internal string LanguageChoice { get; private set; } = "auto";
+        internal ElementTheme ThemeChoice { get; private set; } = ElementTheme.Default;
 
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
         private static extern ushort GetUserDefaultUILanguage();
 
-        private static readonly string[] Choices = ["auto", .. Tr.Languages.Keys];
-
-        private void SetLanguage(string choice)
+        internal void SetLanguage(string choice)
         {
             var culture = System.Globalization.CultureInfo.GetCultureInfo(GetUserDefaultUILanguage());
-            Tr.Select(choice, culture);
+            LanguageChoice = Tr.Languages.ContainsKey(choice) ? choice : "auto";
+            Tr.Select(LanguageChoice, culture);
             Title = Tr.Get("Title");
-            ((ComboBoxItem)LanguagePicker.Items[0]).Content = Tr.Get("Auto");
-            ToolTipService.SetToolTip(LanguagePicker, Tr.Get("Language"));
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(LanguagePicker, Tr.Get("Language"));
             foreach (TabViewItem tab in TabControl.TabItems)
             {
                 if (tab.Content is not Frame frame) continue;
@@ -39,40 +40,61 @@ namespace TuringMachineEmulator
             }
         }
 
-        private void InitLanguage()
+        internal void SetTheme(ElementTheme choice)
         {
-            string choice = "auto";
-            try { if (File.Exists(Preference)) choice = File.ReadAllText(Preference).Trim(); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            { System.Diagnostics.Debug.WriteLine(ex); }
-            foreach (var code in Choices)
-                LanguagePicker.Items.Add(new ComboBoxItem { Content = Tr.Languages.GetValueOrDefault(code, "") });
-            LanguagePicker.SelectedIndex = Math.Max(0, Array.IndexOf(Choices, choice));
-            SetLanguage(Choices[LanguagePicker.SelectedIndex]);
-            LanguagePicker.SelectionChanged += (_, _) =>
+            ThemeChoice = choice;
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            var background = systemSettings.GetColorValue(UIColorType.Background);
+            var systemTheme = background.R + background.G + background.B < 384
+                ? ElementTheme.Dark : ElementTheme.Light;
+            var theme = ThemeChoice == ElementTheme.Default ? systemTheme : ThemeChoice;
+            Root.RequestedTheme = theme;
+            AppWindow.TitleBar.ButtonForegroundColor = theme == ElementTheme.Dark
+                ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black;
+        }
+
+        private void OnSystemColorsChanged(UISettings sender, object args)
+        {
+            DispatcherQueue.TryEnqueue(() =>
             {
-                if (LanguagePicker.SelectedIndex < 0) return;
-                var selected = Choices[LanguagePicker.SelectedIndex];
-                SetLanguage(selected);
-                try
-                {
-                    Directory.CreateDirectory(Path.GetDirectoryName(Preference)!);
-                    File.WriteAllText(Preference, selected);
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                { ToolTipService.SetToolTip(LanguagePicker, ex.Message); }
-            };
+                if (ThemeChoice == ElementTheme.Default) ApplyTheme();
+            });
+        }
+
+        private static string ReadSetting(string file)
+        {
+            try { return File.ReadAllText(Path.Combine(SettingsDirectory, file)).Trim(); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            { return "auto"; }
+        }
+
+        internal void SaveSettings()
+        {
+            Directory.CreateDirectory(SettingsDirectory);
+            File.WriteAllText(Path.Combine(SettingsDirectory, "language.txt"), LanguageChoice);
+            File.WriteAllText(Path.Combine(SettingsDirectory, "theme.txt"), ThemeChoice.ToString());
         }
 
         public MainWindow()
         {
             InitializeComponent();
-            InitLanguage();
+            SetLanguage(ReadSetting("language.txt"));
 
             // Extend content into the title bar and use the TabView's
             // drag region so the tab strip acts as the title bar area.
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(CustomDragRegion);
+            SetTheme(ReadSetting("theme.txt") switch
+            {
+                "Dark" => ElementTheme.Dark,
+                "Light" => ElementTheme.Light,
+                _ => ElementTheme.Default
+            });
+            systemSettings.ColorValuesChanged += OnSystemColorsChanged;
             AppWindow.SetIcon(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
 
             // Reserve space at the right edge of the tab strip for the system
@@ -87,6 +109,7 @@ namespace TuringMachineEmulator
             TabControl.SelectedIndex = 0;
             Closed += (_, _) =>
             {
+                systemSettings.ColorValuesChanged -= OnSystemColorsChanged;
                 foreach (TabViewItem tab in TabControl.TabItems)
                     if (tab.Content is Frame { Content: HomePage page }) page.Stop();
             };

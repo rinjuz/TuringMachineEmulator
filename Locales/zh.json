@@ -1,4 +1,9 @@
 {
+  "Settings": "设置",
+  "Theme": "主题",
+  "Default": "跟随 Windows",
+  "Light": "浅色",
+  "Dark": "深色",
   "Title": "图灵机",
   "Open": "打开纸带…",
   "Examples": "示例  ⌄",

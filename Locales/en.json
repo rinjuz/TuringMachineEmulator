@@ -1,4 +1,9 @@
 {
+  "Settings": "Settings",
+  "Theme": "Theme",
+  "Default": "Use Windows theme",
+  "Light": "Light",
+  "Dark": "Dark",
   "Title": "Turing machine",
   "Open": "Open tape…",
   "Examples": "Examples  ⌄",

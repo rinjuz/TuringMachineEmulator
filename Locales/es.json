@@ -1,4 +1,9 @@
 {
+  "Settings": "Configuración",
+  "Theme": "Tema",
+  "Default": "Tema de Windows",
+  "Light": "Claro",
+  "Dark": "Oscuro",
   "Title": "Máquina de Turing",
   "Open": "Abrir cinta…",
   "Examples": "Ejemplos  ⌄",

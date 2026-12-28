@@ -10,7 +10,28 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <!-- Other merged dictionaries here -->
             </ResourceDictionary.MergedDictionaries>
-            <!-- Other app resources here -->
+            <ResourceDictionary.ThemeDictionaries>
+             <ResourceDictionary x:Key="Light">
+              <SolidColorBrush x:Key="WorkspaceBrush" Color="#F1F4F8"/>
+              <SolidColorBrush x:Key="PanelBrush" Color="White"/>
+              <SolidColorBrush x:Key="OutlineBrush" Color="#DFE5ED"/>
+              <SolidColorBrush x:Key="SecondaryBrush" Color="#526580"/>
+              <SolidColorBrush x:Key="StateBrush" Color="#096A60"/>
+              <SolidColorBrush x:Key="RuleBrush" Color="#F4F7FA"/>
+              <SolidColorBrush x:Key="ActiveRuleBrush" Color="#C9F5EB"/>
+              <SolidColorBrush x:Key="WarningBrush" Color="#B42323"/>
+             </ResourceDictionary>
+             <ResourceDictionary x:Key="Default">
+              <SolidColorBrush x:Key="WorkspaceBrush" Color="#101720"/>
+              <SolidColorBrush x:Key="PanelBrush" Color="#192331"/>
+              <SolidColorBrush x:Key="OutlineBrush" Color="#344458"/>
+              <SolidColorBrush x:Key="SecondaryBrush" Color="#B5C6DB"/>
+              <SolidColorBrush x:Key="StateBrush" Color="#70EDD4"/>
+              <SolidColorBrush x:Key="RuleBrush" Color="#233143"/>
+              <SolidColorBrush x:Key="ActiveRuleBrush" Color="#14564F"/>
+              <SolidColorBrush x:Key="WarningBrush" Color="#FF9999"/>
+             </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -74,9 +74,11 @@ The simulator works on a copy and leaves the original examples unchanged.
 - **In a file** writes a separate working copy after each step, undo, or reset. The tab displays the file path.
 - **Save as** exports the tape only. The first line corresponds to the leftmost recorded cell. The program, head position, and execution history are separate from the tape.
 
-## Languages
+## Language and theme
 
-The interface follows the Windows display language by default and falls back to English. Use the selector beside the tabs to switch all tabs without resetting the machines. The app remembers your choice. Select **Use Windows language** to restore automatic selection.
+The interface follows the Windows display language by default and falls back to English. Click the gear beside the simulator title and choose **Language** to switch all tabs without resetting the machines. The app remembers your choice. Select **Use Windows language** to restore automatic selection.
+
+Under **Theme**, choose **Use Windows theme** (the default), **Light**, or **Dark**. Automatic mode follows Windows while the app is running. Manual choices apply to all tabs and persist across restarts.
 
 Supported languages include English, Russian, German, French, Spanish, Portuguese, Simplified Chinese, and Japanese. Translation files live in [Locales](Locales).
 

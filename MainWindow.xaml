@@ -12,16 +12,13 @@
         <MicaBackdrop Kind="BaseAlt" />
     </Window.SystemBackdrop>
 
-    <Grid>
+    <Grid x:Name="Root" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <TabView
             x:Name="TabControl"
             VerticalAlignment="Stretch"
             AddTabButtonClick="TabControl_AddTabButtonClick"
             IsAddTabButtonVisible="True"
             TabCloseRequested="TabControl_TabCloseRequested">
-            <TabView.TabStripHeader>
-                <ComboBox x:Name="LanguagePicker" Margin="8,0" Width="190" />
-            </TabView.TabStripHeader>
             <TabView.TabStripFooter>
                 <Grid x:Name="CustomDragRegion" />
             </TabView.TabStripFooter>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "TuringMachineEmulator (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "TuringMachineEmulator (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Visual Studio and per-user settings
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# .NET builds, restore and test output (including Checks)
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# WinUI packaging and folder publish
+/[Pp]ublish/
+/[Pp]ublish.7z
+/[Pp]ublish.zip
+AppPackages/
+BundleArtifacts/
+Generated Files/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.appxupload
+*.msixupload
+*.pfx
+*.publishsettings
+
+# Diagnostics and temporary files
+*.log
+*.binlog
+*.tmp
+*.dmp
+Thumbs.db
+Desktop.ini

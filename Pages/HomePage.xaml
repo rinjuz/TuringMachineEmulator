@@ -1,0 +1,122 @@
+<Page x:Class="TuringMachineEmulator.Pages.HomePage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" RequestedTheme="Light" Background="#F1F4F8">
+ <Page.Resources>
+  <Style TargetType="Border" x:Key="Card">
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="CornerRadius" Value="14"/>
+   <Setter Property="Padding" Value="20,16"/>
+   <Setter Property="BorderBrush" Value="#DFE5ED"/>
+   <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Label">
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Foreground" Value="#526580"/>
+  </Style>
+ </Page.Resources>
+ <ScrollViewer x:Name="Viewport" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+ <Grid x:Name="Workspace" Padding="24,16" RowSpacing="14">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/>
+  </Grid.RowDefinitions>
+  <Grid RowSpacing="8">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel>
+    <TextBlock x:Name="UiTitle" FontSize="26" FontWeight="SemiBold" Foreground="#142943"/>
+    <TextBlock x:Name="SourceName" Foreground="#536680" MaxWidth="330" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"/>
+   </StackPanel>
+   <StackPanel x:Name="Files" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+    <Button x:Name="UiOpen" Click="OpenTape"/>
+    <Button x:Name="UiExamples">
+     <Button.Flyout><MenuFlyout>
+      <MenuFlyoutItem x:Name="UiIncrement" Tag="01-Increment" Click="Example"/>
+      <MenuFlyoutItem x:Name="UiInvert" Tag="02-Invert" Click="Example"/>
+      <MenuFlyoutItem x:Name="UiUnary" Tag="03-Unary" Click="Example"/>
+      <MenuFlyoutItem x:Name="UiOverflow" Tag="04-Overflow" Click="Example"/>
+      <MenuFlyoutItem x:Name="UiBinary" Tag="05-Counter" Click="Example"/>
+     </MenuFlyout></Button.Flyout>
+    </Button>
+    <Button x:Name="UiSave" Click="Export"/>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="1" x:Name="TapeCard" Background="#12243D" CornerRadius="16" Padding="22,16">
+   <StackPanel Spacing="12">
+    <Grid>
+     <TextBlock x:Name="TapeLabel" CharacterSpacing="140" Foreground="#A6BBD6" VerticalAlignment="Center" FontWeight="SemiBold"/>
+     <StackPanel x:Name="Statistics" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="26">
+      <TextBlock x:Name="Position" Foreground="White"/>
+      <TextBlock x:Name="Counter" Foreground="White"/>
+      <TextBlock x:Name="Status" Foreground="#70EDD4" FontWeight="SemiBold"/>
+     </StackPanel>
+    </Grid>
+    <Grid x:Name="Cells" ColumnSpacing="6"/>
+    <TextBlock x:Name="UiHead" HorizontalAlignment="Center" Foreground="#70EDD4" FontSize="12" FontWeight="SemiBold"/>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" Style="{StaticResource Card}">
+   <Grid RowSpacing="8">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel x:Name="Playback" Orientation="Horizontal" Spacing="8">
+     <StackPanel Orientation="Horizontal" Spacing="8">
+     <Button x:Name="RunButton" Click="Run" Width="134" Background="#14635E" Foreground="White" FontWeight="SemiBold"/>
+     <Button x:Name="BackButton" Click="Back"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" Spacing="8">
+     <Button x:Name="NextButton" Click="Forward"/>
+     <Button x:Name="UiReset" Click="Reset"/>
+     </StackPanel>
+    </StackPanel>
+    <StackPanel x:Name="SpeedPanel" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+     <TextBlock x:Name="UiSpeed" VerticalAlignment="Center"/>
+     <Slider x:Name="Speed" Width="150" Minimum="0" Maximum="6" Value="2" StepFrequency="1" IsThumbToolTipEnabled="False"/>
+     <TextBlock x:Name="Rate" MinWidth="78" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="3" x:Name="Details" ColumnSpacing="14" RowSpacing="14">
+   <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition x:Name="RightColumn" Width="3*"/></Grid.ColumnDefinitions>
+   <ScrollViewer x:Name="StateScroll" HorizontalContentAlignment="Stretch">
+   <StackPanel Spacing="14">
+    <Border Style="{StaticResource Card}">
+     <StackPanel Spacing="8">
+      <TextBlock Style="{StaticResource Label}" x:Name="UiState"/>
+      <TextBlock x:Name="StateText" FontSize="24" FontWeight="SemiBold" Foreground="#096A60" TextWrapping="Wrap"/>
+      <TextBlock Style="{StaticResource Label}" x:Name="UiInstruction" Margin="0,6,0,0"/>
+      <TextBlock x:Name="Instruction" FontFamily="Consolas" FontSize="18" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Explanation" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Previous" Foreground="#536680" TextWrapping="Wrap" Margin="0,6,0,0"/>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}">
+     <StackPanel Spacing="6">
+      <TextBlock x:Name="UiCopy" FontWeight="SemiBold" FontSize="17"/>
+      <ToggleSwitch x:Name="Disk" Toggled="ChangeMode"/>
+      <TextBlock x:Name="StorageInfo" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="#536680" FontSize="13"/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+   </ScrollViewer>
+   <Border x:Name="RuleCard" Grid.Column="1" Style="{StaticResource Card}">
+    <Grid RowSpacing="10">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <Grid RowSpacing="6">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <TextBlock x:Name="UiRules" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <StackPanel x:Name="ProgramButtons" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+       <Button x:Name="UiLoadRules" Click="OpenProgram"/>
+       <Button x:Name="UiEdit" Click="Edit"/>
+      </StackPanel>
+     </Grid>
+     <TextBlock Grid.Row="1" TextWrapping="Wrap" Style="{StaticResource Label}" x:Name="UiColumns"/>
+     <ScrollViewer Grid.Row="2" x:Name="RuleScroll" HorizontalContentAlignment="Stretch"><StackPanel x:Name="RulesPanel" Spacing="4"/></ScrollViewer>
+    </Grid>
+   </Border>
+  </Grid>
+ </Grid>
+ </ScrollViewer>
+</Page>

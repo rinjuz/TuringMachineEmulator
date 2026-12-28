@@ -1,0 +1,13 @@
+<Page x:Class="TuringMachineEmulator.Pages.AboutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <ScrollViewer><StackPanel MaxWidth="760" Padding="32" Spacing="14">
+  <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="UiHelpTitle"/>
+  <TextBlock TextWrapping="Wrap" x:Name="UiHelpTabs"/>
+  <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" x:Name="UiHelpTape"/>
+  <TextBlock TextWrapping="Wrap" x:Name="UiHelpInput"/>
+  <TextBlock TextWrapping="Wrap" x:Name="UiHelpStart"/>
+  <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" x:Name="UiHelpProgram"/>
+  <TextBlock FontFamily="Consolas" FontSize="18" x:Name="UiHelpSample"/>
+  <TextBlock TextWrapping="Wrap" x:Name="UiHelpRules"/>
+  <TextBlock TextWrapping="Wrap" x:Name="UiHelpSave"/>
+ </StackPanel></ScrollViewer>
+</Page>

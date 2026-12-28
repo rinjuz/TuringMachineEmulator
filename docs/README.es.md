@@ -9,8 +9,8 @@ Aplicación para Windows desarrollada con C#, WinUI 3 y .NET 10. Sigue el cabeza
 ## Primer programa
 
 1. Ejecuta `TuringMachineEmulator.exe` desde la carpeta de publicación o compila el proyecto siguiendo las instrucciones de abajo.
-2. Elige **Ejemplos** → **Sumar uno**. La cinta se abre en el paso 0 y el estado q0. Pulsa **Reiniciar** para ver la entrada original `1011`.
-3. Pulsa **Paso** o **Iniciar**. El cabezal busca el extremo derecho y propaga el acarreo hacia la izquierda. El resultado `1100` equivale a 12. **Atrás** restaura la cinta, la posición del cabezal y el estado anteriores.
+2. Elige **Ejemplos** → **Sumar uno**. La cinta se abre en el paso 0 y el estado q0. Pulsa **Reiniciar** para ver la entrada original `011`.
+3. Pulsa **Paso** o **Iniciar**. El cabezal busca el extremo derecho y propaga el acarreo hacia la izquierda. El resultado `100` equivale a 4. **Atrás** restaura la cinta, la posición del cabezal y el estado anteriores.
 
 El control de velocidad permite de 0,5 a 32 transiciones por segundo. Pulsa **+** para abrir otra máquina con su propia cinta, reglas, velocidad e historial. Las demás pestañas siguen en segundo plano.
 
@@ -20,7 +20,7 @@ Cada ejemplo incluye una cinta en UTF-8 y un programa de transiciones editable.
 
 | Ejemplo | Entrada | Resultado | Archivos |
 | --- | --- | --- | --- |
-| Sumar uno | `1011` | `1100` | [Cinta](../Examples/01-Increment.txt) · [Reglas](../Examples/01-Increment.tm) |
+| Sumar uno | `011` | `100` | [Cinta](../Examples/01-Increment.txt) · [Reglas](../Examples/01-Increment.tm) |
 | Invertir bits | `01101` | `10010` | [Cinta](../Examples/02-Invert.txt) · [Reglas](../Examples/02-Invert.tm) |
 | Suma unaria | `111+11` | `11111` | [Cinta](../Examples/03-Unary.txt) · [Reglas](../Examples/03-Unary.tm) |
 | Bit adicional | `111` | `1000` | [Cinta](../Examples/04-Overflow.txt) · [Reglas](../Examples/04-Overflow.tm) |

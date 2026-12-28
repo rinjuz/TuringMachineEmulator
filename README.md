@@ -12,8 +12,8 @@ Built with C#, WinUI 3, and .NET 10.
 
 1. Launch `TuringMachineEmulator.exe` from the published folder, or [build it from source](#build-and-run).
 2. Select **Examples → Add one**. Opening a tape resets the machine to step 0 in q0.
-3. Choose **Reset** to see the original input, `1011`. Select **Step** to move through the program or **Run** to let it execute automatically.
-4. Watch the head find the right edge, then carry a one back to the left. The machine stops at `1100`, the binary representation of 12.
+3. Choose **Reset** to see the original input, `011`. Select **Step** to move through the program or **Run** to let it execute automatically.
+4. Watch the head find the right edge, then carry a one back to the left. The machine stops at `100`, the binary representation of 4.
 5. Select **Back** to undo the final transition. The tape, head position, and machine state all return to their previous values.
 
 Use the speed slider to run at 0.5 to 32 transitions per second. Each tab has its own tape, rules, speed, and history. Press **+** to open another machine. Running tabs continue in the background.
@@ -24,7 +24,7 @@ Each example pairs a UTF-8 tape with an editable transition program.
 
 | Example | Input | Result | Files |
 | --- | --- | --- | --- |
-| Add one | `1011` | `1100` | [Tape](Examples/01-Increment.txt) · [Rules](Examples/01-Increment.tm) |
+| Add one | `011` | `100` | [Tape](Examples/01-Increment.txt) · [Rules](Examples/01-Increment.tm) |
 | Invert bits | `01101` | `10010` | [Tape](Examples/02-Invert.txt) · [Rules](Examples/02-Invert.tm) |
 | Unary sum | `111+11` | `11111` | [Tape](Examples/03-Unary.txt) · [Rules](Examples/03-Unary.tm) |
 | Extra bit | `111` | `1000` | [Tape](Examples/04-Overflow.txt) · [Rules](Examples/04-Overflow.tm) |

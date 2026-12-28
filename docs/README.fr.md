@@ -9,8 +9,8 @@ Cette application Windows écrite en C# avec WinUI 3 et .NET 10 permet de suivre
 ## Premier essai
 
 1. Lancez `TuringMachineEmulator.exe` depuis le dossier de publication ou compilez le projet en suivant les instructions ci-dessous.
-2. Choisissez **Exemples** → **Ajouter un**. Le ruban s’ouvre au pas 0 dans l’état q0. Cliquez sur **Réinitialiser** pour retrouver la valeur initiale `1011`.
-3. Cliquez sur **Pas** ou **Démarrer**. La tête repère la fin du nombre, puis propage la retenue vers la gauche. Le résultat `1100` vaut 12. **Retour** rétablit le ruban, la position de la tête et l’état précédents.
+2. Choisissez **Exemples** → **Ajouter un**. Le ruban s’ouvre au pas 0 dans l’état q0. Cliquez sur **Réinitialiser** pour retrouver la valeur initiale `011`.
+3. Cliquez sur **Pas** ou **Démarrer**. La tête repère la fin du nombre, puis propage la retenue vers la gauche. Le résultat `100` vaut 4. **Retour** rétablit le ruban, la position de la tête et l’état précédents.
 
 Le curseur règle la vitesse de 0,5 à 32 transitions par seconde. **+** ouvre une machine avec son propre ruban, ses règles, sa vitesse et son historique. Les autres onglets continuent en arrière-plan.
 
@@ -20,7 +20,7 @@ Chaque exemple associe un ruban en UTF-8 à un programme de transitions modifiab
 
 | Exemple | Entrée | Résultat | Fichiers |
 | --- | --- | --- | --- |
-| Ajouter un | `1011` | `1100` | [Ruban](../Examples/01-Increment.txt) · [Règles](../Examples/01-Increment.tm) |
+| Ajouter un | `011` | `100` | [Ruban](../Examples/01-Increment.txt) · [Règles](../Examples/01-Increment.tm) |
 | Inverser les bits | `01101` | `10010` | [Ruban](../Examples/02-Invert.txt) · [Règles](../Examples/02-Invert.tm) |
 | Somme unaire | `111+11` | `11111` | [Ruban](../Examples/03-Unary.txt) · [Règles](../Examples/03-Unary.tm) |
 | Bit supplémentaire | `111` | `1000` | [Ruban](../Examples/04-Overflow.txt) · [Règles](../Examples/04-Overflow.tm) |

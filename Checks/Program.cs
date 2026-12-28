@@ -22,7 +22,7 @@ try
 }
 finally { folder.Delete(true); }
 
-foreach (var (name, expected) in new[] { ("01-Increment","1100_"), ("02-Invert","10010_"),
+foreach (var (name, expected) in new[] { ("01-Increment","100_"), ("02-Invert","10010_"),
     ("03-Unary","11111__"), ("04-Overflow","1000_") })
 {
     string path = Path.Combine(AppContext.BaseDirectory, "Examples", name);

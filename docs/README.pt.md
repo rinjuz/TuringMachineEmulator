@@ -9,8 +9,8 @@ Aplicativo para Windows desenvolvido com C#, WinUI 3 e .NET 10. Acompanhe a cabe
 ## Primeiro programa
 
 1. Execute `TuringMachineEmulator.exe` na pasta de publicação ou compile o projeto seguindo as instruções abaixo.
-2. Escolha **Exemplos** → **Somar um**. A fita abre no passo 0 e no estado q0. Clique em **Reiniciar** para ver a entrada original `1011`.
-3. Clique em **Passo** ou **Iniciar**. A cabeça encontra a extremidade direita e propaga o transporte para a esquerda. O resultado `1100` equivale a 12. **Voltar** restaura a fita, a posição da cabeça e o estado anterior.
+2. Escolha **Exemplos** → **Somar um**. A fita abre no passo 0 e no estado q0. Clique em **Reiniciar** para ver a entrada original `011`.
+3. Clique em **Passo** ou **Iniciar**. A cabeça encontra a extremidade direita e propaga o transporte para a esquerda. O resultado `100` equivale a 4. **Voltar** restaura a fita, a posição da cabeça e o estado anterior.
 
 Ajuste a velocidade de 0,5 a 32 transições por segundo. Clique em **+** para abrir uma máquina independente com fita, regras, velocidade e histórico próprios. As outras abas continuam em segundo plano.
 
@@ -20,7 +20,7 @@ Cada exemplo combina uma fita em UTF-8 com um programa de transições editável
 
 | Exemplo | Entrada | Resultado | Arquivos |
 | --- | --- | --- | --- |
-| Somar um | `1011` | `1100` | [Fita](../Examples/01-Increment.txt) · [Regras](../Examples/01-Increment.tm) |
+| Somar um | `011` | `100` | [Fita](../Examples/01-Increment.txt) · [Regras](../Examples/01-Increment.tm) |
 | Inverter bits | `01101` | `10010` | [Fita](../Examples/02-Invert.txt) · [Regras](../Examples/02-Invert.tm) |
 | Soma unária | `111+11` | `11111` | [Fita](../Examples/03-Unary.txt) · [Regras](../Examples/03-Unary.tm) |
 | Bit adicional | `111` | `1000` | [Fita](../Examples/04-Overflow.txt) · [Regras](../Examples/04-Overflow.tm) |

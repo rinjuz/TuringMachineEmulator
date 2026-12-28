@@ -9,8 +9,8 @@ Eine Windows-Anwendung mit C#, WinUI 3 und .NET 10. Beobachten Sie den Kopf auf 
 ## Das erste Programm
 
 1. Starten Sie `TuringMachineEmulator.exe` im Veröffentlichungsordner oder erstellen Sie das Projekt wie unten beschrieben.
-2. Wählen Sie **Beispiele** → **Eins addieren**. Beim Öffnen beginnt die Maschine bei Schritt 0 im Zustand q0. Mit **Zurücksetzen** sehen Sie die Eingabe `1011`.
-3. Wählen Sie **Schritt** oder **Start**. Der Kopf sucht das rechte Ende und überträgt eine Eins nach links. Das Ergebnis `1100` entspricht 12. **Zurück** stellt Band, Kopfposition und Zustand vor dem letzten Schritt wieder her.
+2. Wählen Sie **Beispiele** → **Eins addieren**. Beim Öffnen beginnt die Maschine bei Schritt 0 im Zustand q0. Mit **Zurücksetzen** sehen Sie die Eingabe `011`.
+3. Wählen Sie **Schritt** oder **Start**. Der Kopf sucht das rechte Ende und überträgt eine Eins nach links. Das Ergebnis `100` entspricht 4. **Zurück** stellt Band, Kopfposition und Zustand vor dem letzten Schritt wieder her.
 
 Der Regler erlaubt 0,5 bis 32 Übergänge pro Sekunde. **+** öffnet eine weitere Maschine mit eigenem Band, eigenen Regeln, Tempo und Verlauf. Andere Tabs laufen im Hintergrund weiter.
 
@@ -20,7 +20,7 @@ Jedes Beispiel besteht aus einem UTF-8-Band und einem bearbeitbaren Programm mit
 
 | Beispiel | Eingabe | Ergebnis | Dateien |
 | --- | --- | --- | --- |
-| Eins addieren | `1011` | `1100` | [Band](../Examples/01-Increment.txt) · [Regeln](../Examples/01-Increment.tm) |
+| Eins addieren | `011` | `100` | [Band](../Examples/01-Increment.txt) · [Regeln](../Examples/01-Increment.tm) |
 | Bits umkehren | `01101` | `10010` | [Band](../Examples/02-Invert.txt) · [Regeln](../Examples/02-Invert.tm) |
 | Unäre Summe | `111+11` | `11111` | [Band](../Examples/03-Unary.txt) · [Regeln](../Examples/03-Unary.tm) |
 | Neues Bit | `111` | `1000` | [Band](../Examples/04-Overflow.txt) · [Regeln](../Examples/04-Overflow.tm) |

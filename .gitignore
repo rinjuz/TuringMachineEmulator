@@ -18,6 +18,7 @@ TestResults/
 /[Pp]ublish/
 /[Pp]ublish.7z
 /[Pp]ublish.zip
+/installer/dist/
 AppPackages/
 BundleArtifacts/
 Generated Files/

@@ -1,8 +1,12 @@
+**English** · [Русский](docs/README.ru.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Português](docs/README.pt.md) · [简体中文](docs/README.zh.md) · [日本語](docs/README.ja.md)
+
 # Turing Machine Emulator
 
 A Windows desktop simulator for learning how a Turing machine works. Watch the head move across a two-way tape, inspect the active transition, and step backward to see exactly what a rule changed.
 
 Built with C#, WinUI 3, and .NET 10.
+
+![A carry moving left during binary addition in dark mode](docs/screenshots/en-increment.png)
 
 ## Try your first program
 
@@ -27,6 +31,8 @@ Each example pairs a UTF-8 tape with an editable transition program.
 | Binary counter | `00000000` | `11111111` | [Tape](Examples/05-Counter.txt) · [Rules](Examples/05-Counter.tm) |
 
 The table omits surrounding blank cells. The counter visits all 256 byte values and halts at `FF` without wrapping to zero. Read each completed value in state `add0` and the final value in `HALT`. A single increment can take several transitions.
+
+![The eight-bit counter halted at 11111111 in light mode](docs/screenshots/en-counter.png)
 
 ## Write your own machine
 

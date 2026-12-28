@@ -4,7 +4,7 @@
 
 Aplicativo para Windows desenvolvido com C#, WinUI 3 e .NET 10. Acompanhe a cabeça de leitura e escrita em uma fita que cresce nos dois sentidos. Observe a transição ativa e volte um passo para entender o que mudou.
 
-![Somar um · Escuro](screenshots/pt-increment.png)
+![Somar um no tema escuro com a entrada inicial 011](screenshots/pt-increment.png)
 
 ## Primeiro programa
 
@@ -30,7 +30,7 @@ Adicione arquivos .txt e .tm de mesmo nome em Examples e reinicie o aplicativo. 
 
 A tabela omite as células vazias nas extremidades. O contador percorre os 256 valores de um byte e para em `FF` sem voltar a zero. Leia cada valor em `add0` e o último em `HALT`. Um incremento pode exigir várias transições.
 
-![Contador binário · FF · Claro](screenshots/pt-counter.png)
+![Contador binário parado em 11111111 no tema claro](screenshots/pt-counter.png)
 
 ## Programe sua máquina
 

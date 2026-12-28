@@ -4,7 +4,7 @@
 
 Cette application Windows écrite en C# avec WinUI 3 et .NET 10 permet de suivre la tête sur un ruban extensible des deux côtés. Observez la transition active et revenez au pas précédent pour comprendre son effet.
 
-![Ajouter un · Sombre](screenshots/fr-increment.png)
+![Ajouter un en thème sombre avec la valeur initiale 011](screenshots/fr-increment.png)
 
 ## Premier essai
 
@@ -30,7 +30,7 @@ Ajoutez les fichiers .txt et .tm de même nom dans Examples puis redémarrez. Un
 
 Le tableau omet les cases vides aux extrémités. Le compteur parcourt les 256 valeurs d’un octet et s’arrête à `FF` sans revenir à zéro. Lisez chaque valeur en `add0` et la dernière en `HALT`. Un incrément peut demander plusieurs transitions.
 
-![Compteur binaire · FF · Clair](screenshots/fr-counter.png)
+![Compteur binaire arrêté à 11111111 en thème clair](screenshots/fr-counter.png)
 
 ## Programmer sa propre machine
 

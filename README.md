@@ -6,7 +6,7 @@ A Windows desktop simulator for learning how a Turing machine works. Watch the h
 
 Built with C#, WinUI 3, and .NET 10.
 
-![A carry moving left during binary addition in dark mode](docs/screenshots/en-increment.png)
+![Add one in dark mode with input 011 at step 0](docs/screenshots/en-increment.png)
 
 ## Try your first program
 

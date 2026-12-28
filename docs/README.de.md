@@ -4,7 +4,7 @@
 
 Eine Windows-Anwendung mit C#, WinUI 3 und .NET 10. Beobachten Sie den Kopf auf dem beidseitig erweiterbaren Band. Gehen Sie einen Schritt zurück, um die Wirkung der markierten Regel zu untersuchen.
 
-![Eins addieren · Dunkel](screenshots/de-increment.png)
+![Eins addieren im dunklen Design mit der Eingabe 011 bei Schritt 0](screenshots/de-increment.png)
 
 ## Das erste Programm
 
@@ -30,7 +30,7 @@ Gleichnamige .txt- und .tm-Dateien in Examples ablegen und die Anwendung neu sta
 
 Leere Randfelder sind ausgelassen. Der Zähler durchläuft alle 256 Bytewerte und hält bei `FF`, ohne auf null zurückzuspringen. Lesen Sie die Werte im Zustand `add0` und den Endwert bei `HALT` ab. Eine Erhöhung kann mehrere Schritte erfordern.
 
-![Binärzähler · FF · Hell](screenshots/de-counter.png)
+![Binärzähler im hellen Design bei 11111111 angehalten](screenshots/de-counter.png)
 
 ## Eine eigene Maschine programmieren
 

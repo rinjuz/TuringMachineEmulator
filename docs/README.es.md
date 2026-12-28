@@ -4,7 +4,7 @@
 
 Aplicación para Windows desarrollada con C#, WinUI 3 y .NET 10. Sigue el cabezal por una cinta que crece en ambas direcciones. Observa la transición activa y retrocede un paso para ver qué cambió.
 
-![Sumar uno · Oscuro](screenshots/es-increment.png)
+![Sumar uno en tema oscuro con la entrada inicial 011](screenshots/es-increment.png)
 
 ## Primer programa
 
@@ -30,7 +30,7 @@ Añade los archivos .txt y .tm del mismo nombre a Examples y reinicia la aplicac
 
 La tabla omite las celdas vacías de los extremos. El contador recorre los 256 valores de un byte y se detiene en `FF` sin volver a cero. Lee cada valor en `add0` y el último en `HALT`. Un incremento puede requerir varias transiciones.
 
-![Contador binario · FF · Claro](screenshots/es-counter.png)
+![Contador binario detenido en 11111111 en tema claro](screenshots/es-counter.png)
 
 ## Programa tu propia máquina
 

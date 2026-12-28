@@ -64,7 +64,7 @@ Pro Zustand und Zeichen ist nur eine Regel zulässig. Fehlt ein Übergang, hält
 
 ## Ergebnisse speichern
 
-Wählen Sie unter „Arbeitskopie“ eine TXT-Datei für das aktuelle Band. Sie wird nach jedem Schritt, Rückschritt oder Zurücksetzen aktualisiert.
+Das Band bleibt im Speicher. Mit „Speichern unter…“ neben „Zurücksetzen“ speichern Sie den aktuellen Bandinhalt als TXT-Datei. Weitere Schritte ändern die Datei nicht.
 
 Die Datei enthält nur das Band ab dem am weitesten links erfassten Feld. Programm, Kopfposition und Verlauf werden nicht mitgespeichert.
 

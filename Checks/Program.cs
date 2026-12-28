@@ -19,6 +19,16 @@ try
     Check(entry.Title("ru") == "Пример" && entry.Title("fr") == "Custom");
     Check(entry.TapePath == sample + ".txt");
     Console.WriteLine("Example discovery OK");
+
+    var tape = new Machine(["0", "0"], "q0 0 1 R q1\nq1 0 1 S HALT");
+    tape.Step();
+    string snapshot = Path.Combine(folder.FullName, "snapshot.txt");
+    tape.Save(snapshot);
+    Check(tape.Steps == 1 && tape.Head == 1 && tape.State == "q1");
+    tape.Step();
+    Check(string.Concat(tape.Lines()) == "11");
+    Check(string.Concat(File.ReadAllLines(snapshot)) == "10");
+    Console.WriteLine("Tape snapshot OK");
 }
 finally { folder.Delete(true); }
 

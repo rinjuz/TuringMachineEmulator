@@ -76,11 +76,9 @@ Define at most one rule per state and symbol pair. A missing transition stops th
 
 ## Save your work
 
-The simulator works on a copy and leaves the original examples unchanged.
+The tape stays in memory. Select Save as… next to Reset to save the current tape as a TXT file. Later steps leave the file unchanged.
 
-- **In memory** keeps the tape in the tab until you close it.
-- In Working copy, select **Choose file…** and specify a TXT file to save the current tape. The file updates after each step, undo or reset. Switching to file mode directly creates a copy automatically.
-- The file contains only the tape. The first line corresponds to the leftmost recorded cell. The program, head position, and execution history are separate from the tape.
+The file contains only the tape. The first line corresponds to the leftmost recorded cell. The program, head position, and execution history are separate from the tape.
 
 ## Language and theme
 

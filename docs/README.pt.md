@@ -64,7 +64,7 @@ Cada par de estado e símbolo aceita uma única regra. Se ela faltar, a máquina
 
 ## Salvar o resultado
 
-Em «Cópia de trabalho», escolha um arquivo TXT para a fita atual. Ele é atualizado a cada passo, retrocesso ou reinício.
+A fita fica na memória. Clique em «Salvar como…» ao lado de «Reiniciar» para salvar o conteúdo atual em um arquivo TXT. Os próximos passos não alteram o arquivo.
 
 O arquivo contém somente a fita a partir da célula registrada mais à esquerda. O programa, a posição da cabeça e o histórico ficam fora do arquivo.
 

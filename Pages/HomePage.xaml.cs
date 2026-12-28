@@ -15,7 +15,6 @@ public sealed partial class HomePage : Page
     private readonly Dictionary<Rule, Border> rows = new();
     private Machine machine = null!;
     private string program = "", source = "";
-    private string? copy;
     private bool exampleProgram;
     private nint handle;
     private MainWindow ownerWindow = null!;
@@ -46,18 +45,15 @@ public sealed partial class HomePage : Page
         UiExamples.PlaceholderText = Tr.Get("Examples");
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(UiExamples, Tr.Get("Examples"));
         if (ownerWindow != null) PopulateExamples();
-        ChooseCopyLabel.Text = Tr.Get("ChooseCopy");
         TapeLabel.Text = Tr.Get("Tape");
         UiHead.Text = Tr.Get("Head");
         BackButton.Content = Tr.Get("Back");
         NextButton.Content = Tr.Get("Step");
         UiReset.Content = Tr.Get("Reset");
+        UiSave.Content = Tr.Get("Save");
         UiSpeed.Text = Tr.Get("Speed");
         UiState.Text = Tr.Get("State");
         UiInstruction.Text = Tr.Get("Instruction");
-        UiCopy.Text = Tr.Get("Copy");
-        Disk.OffContent = Tr.Get("Memory");
-        Disk.OnContent = Tr.Get("File");
         UiRules.Text = Tr.Get("Rules");
         UiLoadRules.Content = Tr.Get("LoadRules");
         UiEdit.Content = Tr.Get("Edit");
@@ -254,8 +250,6 @@ public sealed partial class HomePage : Page
         RunButton.Content = timer.IsEnabled ? "Ⅱ   " + Tr.Get("Pause") : "▶   " + Tr.Get("Run");
         RunButton.IsEnabled = NextButton.IsEnabled = current != null;
         BackButton.IsEnabled = machine.Steps > 0;
-        StorageInfo.Text = copy ?? "";
-        StorageInfo.Visibility = copy == null ? Visibility.Collapsed : Visibility.Visible;
         RenderTape();
         if (highlighted == current) return;
         if (highlighted != null) rows[highlighted].Style = (Style)Resources["RuleRow"];
@@ -268,16 +262,6 @@ public sealed partial class HomePage : Page
         }
     }
 
-    private static string NewCopy(Machine value)
-    {
-        string directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "TuringMachineEmulator", "Tapes");
-        Directory.CreateDirectory(directory);
-        var path = Path.Combine(directory, $"{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.txt");
-        value.Save(path);
-        return path;
-    }
-
     private void LoadTape(string path)
     {
         var companion = Path.ChangeExtension(path, ".tm");
@@ -286,7 +270,6 @@ public sealed partial class HomePage : Page
             ? string.Equals(Path.GetDirectoryName(path), Examples, StringComparison.OrdinalIgnoreCase)
             : exampleProgram;
         var next = new Machine(File.ReadAllLines(path), code, example);
-        copy = Disk.IsOn ? NewCopy(next) : null;
         source = path;
         SyncExampleSelection();
         exampleProgram = example;
@@ -308,7 +291,6 @@ public sealed partial class HomePage : Page
     private void Apply(string code, bool example = false)
     {
         var next = machine.Restart(code, example);
-        if (copy != null) next.Save(copy);
         exampleProgram = example;
         Install(next, code);
     }
@@ -319,16 +301,6 @@ public sealed partial class HomePage : Page
     {
         if (backwards) machine.Undo();
         else machine.Step();
-        if (copy != null)
-        {
-            try { machine.Save(copy); }
-            catch
-            {
-                if (backwards) machine.Step();
-                else machine.Undo();
-                throw;
-            }
-        }
         Refresh();
     });
 
@@ -342,17 +314,6 @@ public sealed partial class HomePage : Page
     private void Back(object sender, RoutedEventArgs e) { Stop(); Advance(true); }
     private void Forward(object sender, RoutedEventArgs e) { Stop(); Advance(); }
     private void Reset(object sender, RoutedEventArgs e) => Guard(() => Apply(program, exampleProgram));
-
-    private void ChangeMode(object sender, RoutedEventArgs e)
-    {
-        if (machine == null || Disk.IsOn == (copy != null)) return;
-        Guard(() =>
-        {
-            copy = Disk.IsOn ? NewCopy(machine) : null;
-            Refresh();
-        });
-        Disk.IsOn = copy != null;
-    }
 
     private void Example(object sender, SelectionChangedEventArgs e)
     {
@@ -390,13 +351,13 @@ public sealed partial class HomePage : Page
         catch (Exception ex) { Error(ex); }
     }
 
-    private async void ChooseCopy(object sender, RoutedEventArgs e)
+    private async void Export(object sender, RoutedEventArgs e)
     {
         Stop();
         Refresh();
         try
         {
-            var picker = new FileSavePicker { SuggestedFileName = Path.GetFileNameWithoutExtension(source) + "-copy" };
+            var picker = new FileSavePicker { SuggestedFileName = Path.GetFileNameWithoutExtension(source) + "-result" };
             WinRT.Interop.InitializeWithWindow.Initialize(picker, handle);
             picker.FileTypeChoices.Add(Tr.Get("Tape") + " UTF-8", new List<string> { ".txt" });
             if (await picker.PickSaveFileAsync() is not { } file) return;
@@ -404,8 +365,6 @@ public sealed partial class HomePage : Page
                 file.Path.Split(Path.DirectorySeparatorChar).Contains("Examples", StringComparer.OrdinalIgnoreCase))
                 throw new IOException(Tr.Get("Choose"));
             machine.Save(file.Path);
-            copy = file.Path;
-            Refresh();
         }
         catch (Exception ex) { Error(ex); }
     }

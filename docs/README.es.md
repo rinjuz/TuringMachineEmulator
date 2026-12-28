@@ -64,7 +64,7 @@ Solo se admite una regla por combinación de estado y símbolo. Si falta, la má
 
 ## Guardar el resultado
 
-En «Copia de trabajo», elige un archivo TXT para la cinta actual. Se actualiza tras cada paso, retroceso o reinicio.
+La cinta se mantiene en memoria. Pulsa «Guardar como…» junto a «Reiniciar» para guardar su contenido actual en un archivo TXT. Los pasos posteriores no modifican el archivo.
 
 El archivo contiene solo la cinta desde la celda registrada más a la izquierda. El archivo no incluye el programa, la posición del cabezal ni el historial.
 

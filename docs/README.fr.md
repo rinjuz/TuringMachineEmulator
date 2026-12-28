@@ -64,7 +64,7 @@ Chaque couple état et symbole admet une seule règle. Si elle manque, la machin
 
 ## Enregistrer le résultat
 
-Dans « Copie de travail », choisissez un fichier TXT pour le ruban actuel. Il est mis à jour après chaque pas, annulation ou réinitialisation.
+Le ruban reste en mémoire. Cliquez sur « Enregistrer sous… » à côté de « Réinitialiser » pour enregistrer son contenu actuel dans un fichier TXT. Les étapes suivantes ne modifient pas le fichier.
 
 Le fichier contient uniquement le ruban à partir de la case enregistrée la plus à gauche. Le programme, la position de la tête et l’historique restent séparés.
 
